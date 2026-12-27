@@ -6,12 +6,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p app/src/main/java/com/hazirati/app app/src/main/assets
+          mkdir -p app/src/main/java/com/hazirati/app app/src/main/assets app/src/main/res/drawable
           mv AndroidManifest.xml app/src/main/
           mv MainActivity.java app/src/main/java/com/hazirati/app/
           mv index.html app/src/main/assets/
           mv app-build.gradle app/build.gradle
           mv root-build.gradle build.gradle
+          sed -i 's|<application |<application android:icon="@drawable/ic_launcher" |' app/src/main/AndroidManifest.xml
+          cat > app/src/main/res/drawable/ic_launcher.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="200" android:viewportHeight="200">
+            <path android:fillColor="#0B6B42" android:strokeColor="#F2BD2C" android:strokeWidth="6" android:pathData="M10,92 L100,12 L190,92 V180 a12,12 0 0 1 -12,12 H22 a12,12 0 0 1 -12,-12 z"/>
+            <path android:fillColor="#FFFFFF" android:pathData="M50,88 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0z M74,78 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0z M106,88 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0z"/>
+            <group android:rotation="-20" android:pivotX="55" android:pivotY="112">
+              <path android:fillColor="#FFFFFF" android:pathData="M29,112 a26,12 0 1,0 52,0 a26,12 0 1,0 -52,0z"/>
+            </group>
+            <group android:rotation="20" android:pivotX="145" android:pivotY="112">
+              <path android:fillColor="#FFFFFF" android:pathData="M119,112 a26,12 0 1,0 52,0 a26,12 0 1,0 -52,0z"/>
+            </group>
+            <path android:fillColor="#F6E7D3" android:pathData="M68,100 q32,-22 64,0 l-10,52 q-22,22 -44,0 z"/>
+            <path android:fillColor="#1C2321" android:pathData="M80,116 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0z M110,116 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0z M90,143 h20 l-10,10 z"/>
+            <path android:fillColor="#F2B632" android:pathData="M146,108 h20 v26 q-10,8 -20,0 z"/>
+          </vector>
+          EOF
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
