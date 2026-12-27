@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حظيرتي لإدارة المراح</title>
+<meta name="claude:search" content="برنامج عربي لإدارة مراح الأغنام والماعز: سجل القطيع والحظائر والوزن والحليب والولادات والتطعيمات والصيدلية والمصاريف والمبيعات، مع حاسبة عليقة وتصدير.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f8f7;--card:#fff;--ink:#1c2321;--mut:#55605c;--pri:#0f6b6e;--on:#fff;--tag:#f2b632;--bad:#a5301f;--line:#d3dad5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121a17;--card:#1b2521;--ink:#e8eeea;--mut:#a3b0aa;--pri:#8fd1b3;--on:#10201a;--bad:#ff9b8a;--line:#33423b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121a17;--card:#1b2521;--ink:#e8eeea;--mut:#a3b0aa;--pri:#8fd1b3;--on:#10201a;--bad:#ff9b8a;--line:#33423b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Tajawal,Tahoma,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{margin:0 0 8px;font-size:28px;color:var(--pri)}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+button,input,select{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px}
+nav button{white-space:nowrap}
+button.on{background:var(--pri);color:var(--on);border-color:var(--pri);font-weight:700}
+.card{background:var(--card);border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+form{display:grid;gap:8px}
+label{display:grid;gap:2px;color:var(--mut)}
+.tag{display:inline-block;background:var(--tag);color:#1c2321;font-weight:800;border-radius:6px 6px 14px 14px;padding:2px 14px;margin-inline-end:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.grid .card{margin:0}
+.n{font-size:28px;font-weight:800}
+.bad{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.top{display:flex;gap:10px;align-items:center}.top svg{width:72px;flex:none;color:var(--pri)}.top h1{margin:0}
+.add{width:100%;background:#2f7d32;color:#fff;border:0;border-radius:14px;min-height:60px;font-weight:800;font-size:19px;margin:8px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tiles button{display:grid;justify-items:center;gap:6px;padding:12px 4px;border-radius:16px;font-weight:700}
+.tiles svg{width:44px;height:44px;color:var(--pri)}
+table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:6px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:8px 0}.chips button{white-space:nowrap}
+#q{width:100%;border-radius:30px}
+.ears{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.ear{border:0;padding:0 0 10px;border-radius:28px 28px 12px 12px;background:var(--card);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.ear i{display:block;height:28px;background:var(--c)}.ear i:after{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--card);margin:auto;position:relative;top:8px}
+.ear b{display:block;font-size:24px}
+.hero{background:#d8ece9;color:#0f6b6e;border-radius:20px;text-align:center;padding:12px}.hero svg{width:190px}
+html:root:root:root{color-scheme:dark;--bg:#04261a;--card:#0a3b29;--ink:#fff;--mut:#cfe6da;--pri:#ffd65a;--on:#062b1d;--tag:#ffd65a;--bad:#ffb4a6;--line:#c9a13b}
+body{background:radial-gradient(circle at 50% 0,#0f6b45,#04261a 420px) fixed #04261a}
+h1,h2{color:#ffd65a;text-shadow:0 0 14px #ffc93c88}
+button,input,select{border:1.5px solid var(--line);border-radius:14px}
+button{background:linear-gradient(#12593d,#083323);color:#fff;font-weight:700;box-shadow:inset 0 1px 0 #ffffff33,0 3px 8px #0008;cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 0 14px #ffd65a}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.on,.add,form button{background:linear-gradient(#ffe89a,#f2bd2c 55%,#c98f12);color:#062b1d;border:1.5px solid #fff0b8;box-shadow:inset 0 1px 0 #fff,0 0 16px #ffc93c99}
+button.bad{color:#ffb4a6}
+.card,.ear{border:1.5px solid var(--line);box-shadow:0 0 12px #ffc93c33,0 6px 14px #0007}
+.card{border-radius:18px}
+.tiles button{border-radius:20px;border-width:2px}.tiles svg{filter:drop-shadow(0 0 6px #ffc93caa)}
+.hero{background:linear-gradient(#ffffff,#e4f4ea);color:#0b5c3b;border:2px solid #f2bd2c}
+th{color:#ffd65a}
+</style>
+<script>if(window.Android)window.claude={use:async()=>({save:async({filename,data})=>Android.save(filename,data)})}</script>
+</head>
+<body>
+<main>
+<div class="top"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M10 92 100 18l90 74v88a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12z" fill="#0b6b42" stroke="#f2bd2c" stroke-width="6"/>
+<g fill="#fff"><circle cx="72" cy="88" r="22"/><circle cx="100" cy="78" r="26"/><circle cx="128" cy="88" r="22"/><ellipse cx="55" cy="112" rx="26" ry="12" transform="rotate(-20 55 112)"/><ellipse cx="145" cy="112" rx="26" ry="12" transform="rotate(20 145 112)"/></g>
+<path d="M68 100q32-22 64 0l-10 52q-22 22-44 0z" fill="#f6e7d3"/>
+<g fill="#1c2321"><circle cx="85" cy="116" r="5"/><circle cx="115" cy="116" r="5"/><path d="M90 143h20l-10 10z"/></g>
+<path d="M146 108h20v26q-10 8-20 0z" fill="#f2b632"/><circle cx="156" cy="116" r="4" fill="#fff"/></svg><h1>حظيرتي</h1></div>
+<nav id="nav"></nav>
+<div id="view"></div>
+<p id="msg" class="bad" role="status"></p>
+</main>
+<script>
+// name:type — d=date n=number t=text a=animal p=pen s:x|y=choice
+const S={
+animals:['القطيع','رقم الرأس:t,النوع:s:غنم|ماعز,الجنس:s:أنثى|ذكر,الولادة:d,الأم:t,الأب:t,الحظيرة:p,الحالة:s:موجود|مباع|نافق,السلالة:t,لون العلامة:s:أصفر|أخضر|برتقالي'],
+pens:['الحظائر','الاسم:t,السعة:n'],
+weights:['الوزن','الرأس:a,التاريخ:d,الوزن كغ:n'],
+milk:['الحليب','الرأس:a,التاريخ:d,الكمية ليتر:n'],
+births:['التلقيح والولادات','الرأس:a,تاريخ التلقيح:d,عدد المواليد:n'],
+health:['السجل المرضي','الرأس:a,التاريخ:d,المرض:t,العلاج:t'],
+vaccines:['التطعيمات','اللقاح:t,الهدف:t,الموعد:d,الحالة:s:قادم|تم,الرأس:a,تكرار كل (يوم):n'],
+pharmacy:['صيدليتي','الدواء:t,الكمية:n,تاريخ الانتهاء:d'],
+money:['المالية','النوع:s:مصروف|بيع,البيان:t,المبلغ:n,التاريخ:d'],
+assets:['الأصول','الأصل:t,العدد:n,القيمة:n'],
+members:['الأعضاء','الاسم:t,الدور:t,الهاتف:t'],
+market:['السوق','العرض:s:للبيع|مطلوب,الوصف:t,السعر:n,الهاتف:t'],
+vet:['العيادة','الطبيب:t,الهاتف:t,التاريخ:d,الاستشارة:t']};
+const K='hazirati',$=id=>document.getElementById(id);
+let D={},tab='home',edit=null,open=null,del=null,flt='الكل',q='',sub='vaccines',pre=null;
+try{D=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+for(const k in S)if(!Array.isArray(D[k]))D[k]=[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){$('msg').textContent='تعذر الحفظ على هذا الجهاز'}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fields=k=>S[k][1].split(',').map((f,i)=>{const[n,t,o]=f.split(':');return{n,t,o:o&&o.split('|'),first:!i}});
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const plus=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const byId=(k,id)=>D[k].find(x=>x.id===id);
+const show=(f,v)=>f.t=='a'?byId('animals',v)?.['رقم الرأس']??'—':f.t=='p'?byId('pens',v)?.['الاسم']??'—':v||'—';
+
+function input(f,v){
+ const a=`name="${esc(f.n)}"`;
+ if(f.t=='s'||f.t=='a'||f.t=='p'){
+  const list=f.t=='s'?f.o.map(x=>[x,x]):D[f.t=='a'?'animals':'pens'].map(x=>[x.id,x['رقم الرأس']||x['الاسم']]);
+  return `<select ${a} ${f.t=='a'&&f.first?'required':''}>${f.t=='p'||f.t=='a'&&!f.first?'<option value="">—</option>':''}${list.map(([i,t])=>`<option value="${esc(i)}" ${i===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+ }
+ return `<input ${a} type="${f.t=='d'?'date':f.t=='n'?'number':'text'}" step="any" value="${esc(v??(f.t=='d'?iso(new Date):''))}">`;
+}
+function item(k,x,tools=true){
+ const F=fields(k),id=x.id;
+ let extra='';
+ if(k=='births'&&x['تاريخ التلقيح']&&!+x['عدد المواليد'])extra=`<div>الولادة المتوقعة: <b>${plus(x['تاريخ التلقيح'],150)}</b></div>`;
+ return `<div class="card"><span class="tag">${esc(show(F[0],x[F[0].n]))}</span>${F.slice(1).map(f=>`<div>${f.n}: ${esc(show(f,x[f.n]))}</div>`).join('')}${extra}${tools?`<div class="row">${k=='animals'?`<button data-open="${id}">ملف الرأس</button>`:''}<button data-edit="${id}">تعديل</button><button class="bad" data-del="${id}">${del===id?'اضغط للتأكيد':'حذف'}</button></div>`:''}</div>`;
+}
+const HUE={'أصفر':'#f2b632','أخضر':'#4caf7d','برتقالي':'#e8743b'};
+function cards(){
+ const L=D.animals.filter(x=>(flt=='الكل'||[x['النوع'],x['الجنس'],x['السلالة']].includes(flt))&&String(x['رقم الرأس']).includes(q));
+ return L.map(x=>`<button class="ear" data-open="${x.id}" style="--c:${HUE[x['لون العلامة']]||HUE['أصفر']}"><i></i><b>${esc(x['رقم الرأس'])}</b>${esc(x['السلالة']||x['النوع'])}</button>`).join('')||'<p>لا توجد رؤوس.</p>';
+}
+function home(){
+ const A=D.animals.filter(x=>x['الحالة']=='موجود'),today=iso(new Date),soon=plus(today,14);
+ const sum=t=>D.money.filter(x=>x['النوع']==t).reduce((s,x)=>s+ +x['المبلغ'],0);
+ const al=[];
+ D.vaccines.forEach(v=>v['الحالة']=='قادم'&&v['الموعد']<=soon&&al.push(`تطعيم ${v['اللقاح']} بتاريخ ${v['الموعد']}`));
+ D.births.forEach(b=>{if(!b['تاريخ التلقيح']||+b['عدد المواليد'])return;const d=plus(b['تاريخ التلقيح'],150);d<=soon&&al.push(`ولادة متوقعة للرأس ${show({t:'a'},b['الرأس'])} بتاريخ ${d}`)});
+ D.pharmacy.forEach(p=>(+p['الكمية']<=0||p['تاريخ الانتهاء']<=today)&&al.push(`دواء منتهٍ أو نافد: ${p['الدواء']}`));
+ const n=(t,g)=>A.filter(x=>(x['السلالة']||x['النوع'])==t&&x['الجنس']==g).length;
+ const types=[...new Set(A.map(x=>x['السلالة']||x['النوع']))];
+ return `<div class="card"><b>التصنيف (الإجمالي ${A.length})</b><table><tr><th>النوع</th><th>ذكور</th><th>إناث</th></tr>${types.map(t=>`<tr><td>${esc(t)}</td><td>${n(t,'ذكر')}</td><td>${n(t,'أنثى')}</td></tr>`).join('')}</table></div>
+ <button class="add" data-tab="animals">+ إضافة رأس</button>
+ <div class="tiles"><button data-tab="vaccines"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 4l6 6M17 7l-9 9-3 1 1-3 9-9M10 10l4 4M5 19l-2 2"/></svg>التطعيم</button><button data-tab="health"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h6l2 2h8v12H4zM12 11v6M9 14h6"/></svg>السجل المرضي</button><button data-tab="births"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20S4 15 4 9a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z"/></svg>التلقيح</button></div>
+ <div class="card">صافي المالية: <b>${sum('بيع')-sum('مصروف')}</b></div>
+ ${al.map(a=>`<div class="card bad">${esc(a)}</div>`).join('')}
+ <input id="q" placeholder="ابحث برقم الرأس" value="${esc(q)}">
+ <div class="chips">${['الكل','أنثى','ذكر',...types].map(t=>`<button data-flt="${esc(t)}" class="${t==flt?'on':''}">${esc(t)}</button>`).join('')}</div>
+ <div class="ears" id="ears">${cards()}</div>`;
+}
+function feed(){
+ return `<h2>حاسبة العليقة</h2><form id="feed" class="card"><label>وزن الرأس (كغ)<input name="w" type="number" min="1" required></label><label>الحالة<select name="r"><option value="2">إدامة</option><option value="3.5">نمو وتسمين</option><option value="2.8">آخر الحمل</option><option value="3.8">حلابة</option></select></label><label>عدد الرؤوس<input name="c" type="number" min="1" value="1"></label><button class="on">احسب</button><output id="out"></output></form><p>تقدير تقريبي للمادة الجافة يومياً، وليس بديلاً عن رأي طبيب بيطري أو مختص تغذية.</p>`;
+}
+function file(a){
+ const L=D[sub].filter(x=>x['الرأس']===a.id);
+ return `<button data-back="1">رجوع</button><div class="hero"><svg viewBox="0 0 100 70" aria-hidden="true" fill="currentColor"><circle cx="30" cy="32" r="17"/><circle cx="48" cy="28" r="19"/><circle cx="62" cy="36" r="15"/><ellipse cx="78" cy="24" rx="10" ry="13"/><ellipse cx="68" cy="19" rx="8" ry="4"/><path d="M24 44h6v22h-6zM38 46h6v20h-6zM52 46h6v20h-6zM64 44h6v22h-6z"/></svg></div>${item('animals',a,false)}<div class="chips">${['vaccines','health','weights','milk','births'].map(k=>`<button data-sub="${k}" class="${k==sub?'on':''}">${S[k][0]}</button>`).join('')}</div><button class="add" data-new="${a.id}">+ إضافة إلى ${S[sub][0]}</button>${L.map(x=>item(sub,x,false)).join('')||'<p>لا يوجد سجل بعد.</p>'}`;
+}
+function render(){
+ $('nav').innerHTML=[['home','الرئيسية'],...Object.entries(S).map(([k,v])=>[k,v[0]]),['feed','العليقة'],['data','التصدير']].map(([k,t])=>`<button data-tab="${k}" class="${k==tab?'on':''}">${t}</button>`).join('');
+ let h;
+ if(tab=='home')h=home();else if(tab=='feed')h=feed();
+ else if(tab=='data')h=`<h2>التصدير والنسخ الاحتياطي</h2><p>البيانات محفوظة على هذا الجهاز فقط، فخذ نسخة احتياطية بشكل دوري.</p><div class="row">${Object.entries(S).map(([k,v])=>`<button data-csv="${k}">Excel: ${v[0]}</button>`).join('')}<button class="on" data-backup="1">حفظ نسخة احتياطية</button></div><label class="card">استرجاع نسخة (تستبدل البيانات الحالية)<input type="file" id="imp" accept=".json"></label>`;
+ else if(open&&byId('animals',open))h=file(byId('animals',open));
+ else{
+  const x=byId(tab,edit)||(pre?{'الرأس':pre}:{}),needs=fields(tab)[0].t=='a'&&!D.animals.length;
+  h=`<h2>${S[tab][0]}</h2>`+(needs?'<p>أضف رأساً في «القطيع» أولاً.</p>':`<form id="add" class="card">${fields(tab).map(f=>`<label>${f.n}${input(f,x[f.n])}</label>`).join('')}<button class="on">${edit?'حفظ التعديل':'إضافة'}</button></form>`)+D[tab].slice().reverse().map(r=>item(tab,r)).join('');
+ }
+ $('view').innerHTML=h;
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;edit=open=del=pre=null}
+ else if(d.flt)flt=d.flt;
+ else if(d.sub)sub=d.sub;
+ else if(d.new){pre=d.new;tab=sub;open=null}
+ else if(d.open){open=d.open;tab='animals'}
+ else if(d.back)open=null;
+ else if(d.edit){edit=d.edit;render();$('add')?.scrollIntoView();return}
+ else if(d.del){if(del===d.del){D[tab]=D[tab].filter(x=>x.id!==del);del=null;save()}else del=d.del}
+ else if(d.csv||d.backup){
+  const dl=await window.claude?.use('downloads');
+  if(!dl){$('msg').textContent='التنزيل غير متاح في هذه النافذة';return}
+  let name='hazirati-backup.json',data=JSON.stringify(D);
+  if(d.csv){const F=fields(d.csv),q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};name=d.csv+'.csv';data='\ufeff'+[F.map(f=>q(f.n)),...D[d.csv].map(x=>F.map(f=>q(show(f,x[f.n]))))].map(r=>r.join(',')).join('\r\n')}
+  try{await dl.save({filename:name,data})}catch(err){$('msg').textContent='لم يتم حفظ الملف'}
+  return}
+ else return;
+ $('msg').textContent='';render();
+});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('ears').innerHTML=cards()}});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const v=Object.fromEntries(new FormData(e.target));
+ if(e.target.id=='feed'){const t=v.w*v.r/100*v.c;$('out').textContent=`الإجمالي ${t.toFixed(1)} كغ مادة جافة يومياً`;return}
+ const old=byId(tab,edit);
+ if(old)Object.assign(old,v);else D[tab].push({id:Date.now().toString(36),...v});
+ edit=null;save();if(pre){open=pre;pre=null;tab='animals'}render();
+});
+document.addEventListener('change',async e=>{
+ if(e.target.id!='imp')return;
+ try{const n=JSON.parse(await e.target.files[0].text());if(!Object.keys(S).every(k=>Array.isArray(n[k])&&n[k].every(x=>x&&/^[a-z0-9]+$/.test(x.id))))throw 0;D=n;save();tab='home';render()}catch(err){$('msg').textContent='ملف النسخة غير صالح'}
+});
+render();
+</script>
+</body>
+</html>
